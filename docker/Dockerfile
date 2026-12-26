@@ -15,7 +15,9 @@ LABEL org.opencontainers.image.description="Official MCP server for Signet — O
 LABEL org.opencontainers.image.licenses=MIT
 LABEL org.opencontainers.image.version="${VERSION}"
 
-RUN apk add --no-cache ca-certificates wget && \
+# Upgrade first: the base image can lag behind Alpine's security fixes.
+RUN apk upgrade --no-cache && \
+  apk add --no-cache ca-certificates wget && \
   rm -rf /var/cache/apk/* && \
   adduser -D -u 1000 signet && \
   mkdir -p /app && \
